@@ -62,7 +62,9 @@ python3 generate_assets.py
 
 ## 4. Design notes
 
-Neon palette: cyan `#00F0FF`, magenta `#FF2BD6`, green `#39FF14`, violet `#B14AFF`, orange `#FF7B3D`, near-black `#07060F`. Panels use dark translucent fills with neon strokes, glow filters, perspective grid, synthwave sun, scanlines, and gentle float / pulse / flicker / text-cycle animations. GitHub strips most CSS from Markdown, so all of this lives inside SVG files loaded as images — which is why the animations still run on GitHub.
+Neon palette: cyan `#00F0FF`, magenta `#FF2BD6`, green `#39FF14`, violet `#B14AFF`, orange `#FF7B3D`, near-black `#07060F`. Panels use dark translucent fills with neon strokes, glow filters, perspective grid, synthwave sun, and scanlines.
+
+**Animations are off by default** (`ANIMATE = False` at the top of `generate_assets.py`) to keep the page fast. Regenerating with that flag produces completely static SVGs — no CSS, no keyframes, no moving scanline or floating particles. Set it to `True` and rerun the generator if you want the motion back.
 
 ## 5. Troubleshooting
 

@@ -72,13 +72,14 @@ PROJECTS = [
 CYAN, MAGENTA, GREEN, VIOLET, ORANGE = "#00F0FF", "#FF2BD6", "#39FF14", "#B14AFF", "#FF7B3D"
 INK, DIM, PANEL = "#E8EEFF", "#8E9CC4", "#0D0B1C"
 FONT = "'JetBrains Mono','Courier New',monospace"
+ANIMATE = False  # set to True to restore float / pulse / flicker / scan / text-cycle effects
 AVATAR_FILE = ASSETS / "avatar.png"
 AVATAR_B64 = base64.b64encode(AVATAR_FILE.read_bytes()).decode() if AVATAR_FILE.exists() else ""
 
 
 def defs(extra="", tagline=False):
     tag_css = ""
-    if tagline:
+    if ANIMATE and tagline:
         tag_css = """
       .t2,.t3,.t4 { opacity: 0; }
       .t1 { opacity: 1; animation: c1 12s infinite; }
@@ -90,6 +91,26 @@ def defs(extra="", tagline=False):
       @keyframes c3 { 0%,50%{opacity:0} 53%,73%{opacity:1} 77%,100%{opacity:0} }
       @keyframes c4 { 0%,75%{opacity:0} 78%,98%{opacity:1} 100%{opacity:0} }
 """
+    style_block = ""
+    if ANIMATE:
+        style_block = """<style>
+      .f1 { animation: f1 10s ease-in-out infinite; }
+      .f2 { animation: f2 12s ease-in-out infinite; }
+      .f3 { animation: f3 9s ease-in-out infinite; }
+      @keyframes f1 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(24px,-18px); } }
+      @keyframes f2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-20px,22px); } }
+      @keyframes f3 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(16px,14px); } }
+      .pulse { animation: pulse 1.8s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
+      .flicker { animation: flick 7s infinite; }
+      @keyframes flick { 0%,17%,21%,24%,52%,56%,100% { opacity: 1; } 19%,23%,54% { opacity: .45; } }
+      .scan { animation: scanmove 5s linear infinite; }
+      @keyframes scanmove { from { transform: translateY(-80px); } to { transform: translateY(520px); } }
+      .part { animation: rise 8s ease-in-out infinite; }
+      .part2 { animation-delay: 2.1s; }
+      .part3 { animation-delay: 4.3s; }
+      @keyframes rise { 0% { transform: translateY(24px); opacity: 0; } 25% { opacity: .9; } 75% { opacity: .6; } 100% { transform: translateY(-140px); opacity: 0; } }
+""" + tag_css + "    </style>\n"
     return f"""<defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#05040D"/><stop offset="0.55" stop-color="#0A0618"/><stop offset="1" stop-color="#03060E"/>
@@ -125,24 +146,7 @@ def defs(extra="", tagline=False):
     <filter id="shadow" x="-25%" y="-35%" width="150%" height="180%">
       <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.7"/>
     </filter>
-    <style>
-      .f1 {{ animation: f1 10s ease-in-out infinite; }}
-      .f2 {{ animation: f2 12s ease-in-out infinite; }}
-      .f3 {{ animation: f3 9s ease-in-out infinite; }}
-      @keyframes f1 {{ 0%,100% {{ transform: translate(0,0); }} 50% {{ transform: translate(24px,-18px); }} }}
-      @keyframes f2 {{ 0%,100% {{ transform: translate(0,0); }} 50% {{ transform: translate(-20px,22px); }} }}
-      @keyframes f3 {{ 0%,100% {{ transform: translate(0,0); }} 50% {{ transform: translate(16px,14px); }} }}
-      .pulse {{ animation: pulse 1.8s ease-in-out infinite; }}
-      @keyframes pulse {{ 0%,100% {{ opacity: 1; }} 50% {{ opacity: .3; }} }}
-      .flicker {{ animation: flick 7s infinite; }}
-      @keyframes flick {{ 0%,17%,21%,24%,52%,56%,100% {{ opacity: 1; }} 19%,23%,54% {{ opacity: .45; }} }}
-      .scan {{ animation: scanmove 5s linear infinite; }}
-      @keyframes scanmove {{ from {{ transform: translateY(-80px); }} to {{ transform: translateY(520px); }} }}
-      .part {{ animation: rise 8s ease-in-out infinite; }}
-      .part2 {{ animation-delay: 2.1s; }}
-      .part3 {{ animation-delay: 4.3s; }}
-      @keyframes rise {{ 0% {{ transform: translateY(24px); opacity: 0; }} 25% {{ opacity: .9; }} 75% {{ opacity: .6; }} 100% {{ transform: translateY(-140px); opacity: 0; }} }}
-{tag_css}    </style>
+    {style_block}
     {extra}
   </defs>"""
 
@@ -153,9 +157,10 @@ def canvas(w, h, particles=True):
   <circle class="f2" cx="{w-90}" cy="60" r="190" fill="{CYAN}" opacity="0.10" filter="url(#soft)"/>
   <circle class="f3" cx="{w-140}" cy="{h-20}" r="170" fill="{VIOLET}" opacity="0.13" filter="url(#soft)"/>
   <rect width="{w}" height="{h}" fill="url(#dots)" opacity="0.5"/>
-  <rect width="{w}" height="{h}" fill="url(#scanlines)"/>
-  <rect class="scan" x="0" y="0" width="{w}" height="80" fill="url(#scan)"/>"""
-    if particles:
+  <rect width="{w}" height="{h}" fill="url(#scanlines)"/>"""
+    if ANIMATE:
+        out += f'<rect class="scan" x="0" y="0" width="{w}" height="80" fill="url(#scan)"/>'
+    if ANIMATE and particles:
         for i, (cx, cy, r) in enumerate([(90, h-25, 1.6), (280, h-15, 1.2), (w-200, h-20, 1.8), (w-70, h-30, 1.3)]):
             out += f'<circle class="part part{i%3+1}" cx="{cx}" cy="{cy}" r="{r}" fill="{CYAN}"/>'
     return out
@@ -212,7 +217,10 @@ hero_sun = f"""<g class="f1" clip-path="url(#sunClip)">
   </g>
   <circle cx="880" cy="150" r="72" fill="none" stroke="{MAGENTA}" stroke-opacity="0.5" filter="url(#glow)"/>"""
 lines = ["Deep learning developer", "Building Persian-first AI", "Tehran, Iran // persia bot", "Open source, every day"]
-tagline_text = "".join(text(248, 219, line, 16, 600, CYAN, cls=f"t{i+1}", glow=True) for i, line in enumerate(lines))
+if ANIMATE:
+    tagline_text = "".join(text(248, 219, line, 16, 600, CYAN, cls=f"t{i+1}", glow=True) for i, line in enumerate(lines))
+else:
+    tagline_text = text(248, 219, "Deep learning developer // persia bot", 16, 600, CYAN, glow=True)
 hero_body = f"""
   {panel(36, 34, 1128, 400, CYAN, 22, 0.86)}
   {hero_grid}
