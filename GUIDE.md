@@ -1,57 +1,64 @@
 # Cyberpunk GitHub profile — setup & upkeep
 
-Dark-native neon profile, built from your **real** GitHub data (snapshot: 2026-12-16). No placeholder people, links, or projects. Every SVG carries its own dark canvas, so it looks the same whether GitHub is in light or dark mode.
+Dark-native neon profile. **Numbers are not frozen:** live stats refresh on every profile view via external badge services, and the custom SVG artwork refreshes automatically once a day via a GitHub Action.
 
 ```
 github-profile/
-├── README.md              ← profile page
-├── GUIDE.md               ← this file
-├── generate_assets.py     ← rebuilds all neon artwork from the data below
+├── README.md                       ← profile page (live widgets + static art)
+├── fetch_data.py                   ← pulls fresh numbers into profile_data.json
+├── generate_assets.py              ← rebuilds all neon artwork from the data
+├── profile_data.json               ← latest fetched snapshot (auto-generated)
+├── .github/workflows/
+│   └── refresh-profile.yml         ← daily 06:17 UTC + manual trigger
 └── assets/
-    ├── avatar.png         ← your real GitHub avatar (240px)
-    ├── hero.svg           ← neon identity card (avatar, grid, synthwave sun, stats)
-    ├── stats.svg          ← 6 stat tiles
-    ├── languages.svg      ← language bars
-    ├── now.svg            ← current activity card
-    ├── heading-*.svg      ← 5 section titles
-    ├── project-*.svg      ← 6 project cards
-    ├── button-*.svg       ← 4 buttons
-    ├── divider.svg
-    └── footer.svg
+    ├── avatar.png
+    ├── hero.svg, stats.svg, languages.svg, now.svg
+    ├── heading-*.svg, project-*.svg, button-*.svg
+    └── divider.svg, footer.svg
 ```
 
 ## 1. Publish
 
-GitHub displays a README on your profile when it lives in a **public repo named exactly after your username**.
+GitHub displays a README on your profile when it lives in a **public repo named exactly after your username**. Everything in this folder should sit in `iamnotmamad/iamnotmamad`.
 
 ```bash
 git clone https://github.com/iamnotmamad/iamnotmamad.git
 cd iamnotmamad
-cp -r /home/iamnotmamad/github-profile/* .
-git add . && git commit -m "Cyberpunk profile README" && git push
+cp -r /home/iamnotmamad/github-profile/. .
+git add . && git commit -m "Live stats + daily refresh" && git push
 ```
 
-Visit `https://github.com/iamnotmamad`. Keep `assets/` next to `README.md` — the art is referenced by relative path.
+## 2. Which numbers are truly live
 
-## 2. Where the data came from
+These are requested fresh from a service each time someone loads your profile — no action needed:
 
-- `GET /users/iamnotmamad` → name, bio, company, location, join date, followers
-- `GET /users/iamnotmamad/repos?per_page=100` → the 8 repositories, descriptions, stars, dates
-- `GET /repos/{owner}/{repo}/languages` → Kotlin 47.8%, HTML 43.0%, Python 8.2%, other 1.0%
-- `github-readme-stats` + `streak-stats` → rank C+, 28 stars, 60 commits (last year), 68 contributions, longest streak 2 days
-- `GET /users/iamnotmamad/events/public` → current work (Simorgh, KeepMount, arman-vpn-client issues)
+- **Followers / repos / total stars** → `img.shields.io/github/...` badges under the hero
+- **Rank, stars, commits, issues, PRs** → `github-readme-stats.vercel.app` cards
+- **Current / longest streak, total contributions** → `streak-stats.demolab.com` card
+- **Top languages** → `github-readme-stats.vercel.app/api/top-langs`
+- **Per-project star labels inside the SVG cards** → NOT live per view (see below)
 
-No email, Twitter/X, LinkedIn, or blog links were invented because none are published on your GitHub profile. The only outbound links are real repo URLs and the two real Simorgh store pages.
+## 3. Which numbers refresh on a schedule
 
-## 3. Refresh later
+A GitHub profile can't run JavaScript or fetch data at view time, so anything drawn **inside** an SVG (the hero stat tiles, project star labels, now card) is frozen until the file is regenerated.
 
-Edit `DATA` / `PROJECTS` in `generate_assets.py`, then:
+The workflow `.github/workflows/refresh-profile.yml` handles that for you:
+
+- runs daily at **06:17 UTC** and can be triggered manually from the Actions tab;
+- runs `fetch_data.py` (GitHub REST API + live stat widgets) → writes `profile_data.json`;
+- runs `generate_assets.py` → rebuilds all 21 SVGs with the fresh numbers;
+- commits the changes automatically if anything changed.
+
+The token used is the built-in `GITHUB_TOKEN`; no personal secret is stored. Override the schedule by editing the `cron` line in the workflow.
+
+## 4. Run it manually
 
 ```bash
-python3 generate_assets.py
+python3 fetch_data.py      # refresh profile_data.json
+python3 generate_assets.py # regenerate assets/*.svg
 ```
 
-The facts in the `whoami` block in `README.md` are plain text — update those by hand if they change.
+`generate_assets.py` falls back to its built-in snapshot when `profile_data.json` is absent, so it always works.
 
 To refresh the avatar:
 
@@ -60,14 +67,14 @@ curl -sL "https://avatars.githubusercontent.com/u/200082115?s=240&v=4" -o assets
 python3 generate_assets.py
 ```
 
-## 4. Design notes
+## 5. Design notes
 
-Neon palette: cyan `#00F0FF`, magenta `#FF2BD6`, green `#39FF14`, violet `#B14AFF`, orange `#FF7B3D`, near-black `#07060F`. Panels use dark translucent fills with neon strokes, glow filters, perspective grid, synthwave sun, and scanlines.
+Neon palette: cyan `#00F0FF`, magenta `#FF2BD6`, green `#39FF14`, violet `#B14AFF`, orange `#FF7B3D`, near-black `#07060F`. The live widget cards use the same colors via URL parameters.
 
-**Animations are off by default** (`ANIMATE = False` at the top of `generate_assets.py`) to keep the page fast. Regenerating with that flag produces completely static SVGs — no CSS, no keyframes, no moving scanline or floating particles. Set it to `True` and rerun the generator if you want the motion back.
+**Animations are off by default** (`ANIMATE = False` in `generate_assets.py`) for performance. Set it to `True` and rerun if you want motion back.
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
-- **Art doesn't appear:** confirm `assets/` was committed and paths still say `assets/...`.
-- **Numbers look stale:** edit the data in `generate_assets.py`, rerun, and update the `whoami` block in `README.md`.
-- **Recolor:** change the palette constants at the top of `generate_assets.py` and rerun.
+- **A live card is blank:** the third-party service is down or rate-limiting. It recovers on its own — refresh later.
+- **SVG art still shows old numbers:** check the Actions tab for a failed run, or run steps in section 4 manually and push.
+- **Workflow not running:** confirm the repo is public and Actions are enabled; scheduled workflows can be paused after 60 days of repo inactivity — push any commit to wake it up.

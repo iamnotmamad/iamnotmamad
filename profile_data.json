@@ -1,0 +1,45 @@
+{
+  "login": "iamnotmamad",
+  "bio": "software student - Persia bot team manager!\r\n",
+  "company": "persia bot",
+  "location": "tehran - iran",
+  "joined": "Feb 2025",
+  "followers": 3,
+  "repos": 9,
+  "languages": [
+    [
+      "Kotlin",
+      47.2,
+      "#00F0FF"
+    ],
+    [
+      "HTML",
+      42.5,
+      "#FF2BD6"
+    ],
+    [
+      "Python",
+      9.3,
+      "#39FF14"
+    ],
+    [
+      "Shell",
+      0.5,
+      "#FF7B3D"
+    ]
+  ],
+  "projects": {
+    "simorgh": "★ 0",
+    "persian-prompts": "★ 13",
+    "ultra-cipher": "★ 9",
+    "begard": "★ 5",
+    "lfs-fa": "★ 1",
+    "keepmount": "★ 0"
+  },
+  "rank": "C+",
+  "stars": "28",
+  "commits_year": "68",
+  "contributions": 77,
+  "current_streak": 2,
+  "streak_longest": 2
+}

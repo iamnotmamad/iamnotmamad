@@ -15,6 +15,8 @@ The dark canvas is baked into every SVG, so it looks the same in GitHub light or
 from pathlib import Path
 import base64
 import html
+import json
+import json
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE / "assets"
@@ -68,6 +70,15 @@ PROJECTS = [
          desc=["Auto-mount disks at boot under stable UUID-based",
                "names. Zero dependencies, MIT licensed."]),
 ]
+
+# If fetch_data.py has run, use the freshest numbers instead of the snapshot above.
+DATA_FILE = HERE / "profile_data.json"
+if DATA_FILE.exists():
+    saved = json.loads(DATA_FILE.read_text())
+    DATA.update({k: v for k, v in saved.items() if k != "projects"})
+    for p in PROJECTS:
+        if p["key"] in saved.get("projects", {}):
+            p["stars"] = saved["projects"][p["key"]]
 
 CYAN, MAGENTA, GREEN, VIOLET, ORANGE = "#00F0FF", "#FF2BD6", "#39FF14", "#B14AFF", "#FF7B3D"
 INK, DIM, PANEL = "#E8EEFF", "#8E9CC4", "#0D0B1C"
