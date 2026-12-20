@@ -27,7 +27,7 @@ I'm **iamnotmamad** — a ** software developer ** and team manager at **persia 
 ```text
 $ whoami
 > iamnotmamad
-> role      : deep learning developer / persia bot team manager
+> role      : software developer / persia bot team manager
 > location  : Tehran, Iran
 > since     : Feb 2025
 > repos     : 8 public · 28 stars · 68 contributions
