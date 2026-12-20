@@ -216,11 +216,11 @@ hero_sun = f"""<g class="f1" clip-path="url(#sunClip)">
     </g>
   </g>
   <circle cx="880" cy="150" r="72" fill="none" stroke="{MAGENTA}" stroke-opacity="0.5" filter="url(#glow)"/>"""
-lines = ["Deep learning developer", "Building Persian-first AI", "Tehran, Iran // persia bot", "Open source, every day"]
+lines = ["Software developer", "Building Persian-first AI", "Tehran, Iran // persia bot", "Open source, every day"]
 if ANIMATE:
     tagline_text = "".join(text(248, 219, line, 16, 600, CYAN, cls=f"t{i+1}", glow=True) for i, line in enumerate(lines))
 else:
-    tagline_text = text(248, 219, "Deep learning developer // persia bot", 16, 600, CYAN, glow=True)
+    tagline_text = text(248, 219, "Software developer // persia bot", 16, 600, CYAN, glow=True)
 hero_body = f"""
   {panel(36, 34, 1128, 400, CYAN, 22, 0.86)}
   {hero_grid}
