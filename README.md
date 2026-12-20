@@ -22,7 +22,7 @@
 
 <h2 align="center"><img src="assets/heading-about.svg" alt="01 · About" /></h2>
 
-I'm **iamnotmamad** — a **deep-learning developer** and team manager at **persia bot**, based in **Tehran, Iran**. I build software that speaks Persian first: on-device AI for Android, open search engines, encryption tools, and hand-translated technical books.
+I'm **iamnotmamad** — a ** software developer ** and team manager at **persia bot**, based in **Tehran, Iran**. I build software that speaks Persian first: on-device AI for Android, open search engines, encryption tools, and hand-translated technical books.
 
 ```text
 $ whoami
