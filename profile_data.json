@@ -9,17 +9,17 @@
   "languages": [
     [
       "Kotlin",
-      47.2,
+      47.1,
       "#00F0FF"
     ],
     [
       "HTML",
-      42.5,
+      42.4,
       "#FF2BD6"
     ],
     [
       "Python",
-      9.3,
+      9.4,
       "#39FF14"
     ],
     [
@@ -38,8 +38,8 @@
   },
   "rank": "C+",
   "stars": "28",
-  "commits_year": "68",
-  "contributions": 77,
+  "commits_year": "69",
+  "contributions": 78,
   "current_streak": 2,
   "streak_longest": 2
 }
