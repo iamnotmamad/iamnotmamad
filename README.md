@@ -103,7 +103,7 @@ Focus: deep learning, on-device LLMs, Persian-language tooling.
 
 <h2 align="center"><img src="assets/heading-connect.svg" alt="05 · Find me" /></h2>
 
-<p align="center">No fake socials — GitHub is where I actually hang out. Open an issue or a discussion and say hello.</p>
+<p align="center">Find Persia Bot everywhere — GitHub, Telegram, Instagram and Hugging Face. Open an issue or a discussion and say hello.</p>
 
 <div align="center">
 
@@ -115,3 +115,17 @@ Focus: deep learning, on-device LLMs, Persian-language tooling.
 <br>
 
 <div align="center"><img src="assets/footer.svg" alt="Made with care in Tehran" width="80%" /></div>
+
+
+---
+
+## 🔗 Persia Bot — Find us everywhere · پرشیا بات رو همه‌جا پیدا کنین
+
+- **GitHub:** [@iamnotmamad](https://github.com/iamnotmamad)
+- **Telegram channel · کانال تلگرام:** [@persiabot_org](https://t.me/persiabot_org)
+- **Instagram · اینستاگرام:** [@persia.bot.official](https://www.instagram.com/persia.bot.official/)
+- **Twitter/X · توییتر:** [@persiabot](https://x.com/persiabot)
+- **YouTube · یوتیوب:** [@persiabot](https://youtube.com/@persiabot)
+- **Hugging Face:** [@mamadmm](https://huggingface.co/mamadmm)
+- **Simorgh on Cafe Bazaar · سیمرغ در کافه‌بازار:** [org.persia.simorgh.lab](https://cafebazaar.ir/app/org.persia.simorgh.lab)
+- **Simorgh on Myket · سیمرغ در مایکت:** [org.persia.simorgh.lab](https://myket.ir/app/org.persia.simorgh.lab)
