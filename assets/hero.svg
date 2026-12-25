@@ -85,13 +85,13 @@
   <text x="917" y="126" font-family="'JetBrains Mono','Courier New',monospace" font-size="40" font-weight="800" fill="#B14AFF" text-anchor="middle" letter-spacing="0" class="" filter="url(#glow)">9</text>
   <text x="917" y="158" font-family="'JetBrains Mono','Courier New',monospace" font-size="12" font-weight="600" fill="#8E9CC4" text-anchor="middle" letter-spacing="0" class="">public repos</text>
   <rect x="1000" y="70" width="134" height="118" rx="12" fill="#0D0B1C" fill-opacity="0.85" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1.4" filter="url(#shadow)"/><rect x="1012" y="71.5" width="110" height="2" rx="1" fill="#39FF14" fill-opacity="0.8" filter="url(#glow)"/>
-  <text x="1067" y="126" font-family="'JetBrains Mono','Courier New',monospace" font-size="40" font-weight="800" fill="#39FF14" text-anchor="middle" letter-spacing="0" class="" filter="url(#glow)">69</text>
+  <text x="1067" y="126" font-family="'JetBrains Mono','Courier New',monospace" font-size="40" font-weight="800" fill="#39FF14" text-anchor="middle" letter-spacing="0" class="" filter="url(#glow)">87</text>
   <text x="1067" y="158" font-family="'JetBrains Mono','Courier New',monospace" font-size="12" font-weight="600" fill="#8E9CC4" text-anchor="middle" letter-spacing="0" class="">commits / yr</text>
 
   <rect x="700" y="206" width="434" height="112" rx="14" fill="#0D0B1C" fill-opacity="0.85" stroke="#FF2BD6" stroke-opacity="0.45" stroke-width="1.4" filter="url(#shadow)"/><rect x="714" y="207.5" width="406" height="2" rx="1" fill="#FF2BD6" fill-opacity="0.8" filter="url(#glow)"/><path d="M 712 218 h 16 M 712 218 v 16 M 1122 218 h -16 M 1122 218 v 16 M 712 306 h 16 M 712 306 v -16 M 1122 306 h -16 M 1122 306 v -16" fill="none" stroke="#FF2BD6" stroke-opacity="0.65" stroke-width="1.5"/>
   <text x="730" y="258" font-family="'JetBrains Mono','Courier New',monospace" font-size="46" font-weight="800" fill="#FF2BD6" text-anchor="start" letter-spacing="0" class="" filter="url(#glow)">C+</text>
   <text x="800" y="254" font-family="'JetBrains Mono','Courier New',monospace" font-size="15" font-weight="700" fill="#E8EEFF" text-anchor="start" letter-spacing="0" class="">GITHUB RANK</text>
-  <text x="800" y="282" font-family="'JetBrains Mono','Courier New',monospace" font-size="12" font-weight="500" fill="#8E9CC4" text-anchor="start" letter-spacing="0" class="">78 contributions  //  3 followers</text>
+  <text x="800" y="282" font-family="'JetBrains Mono','Courier New',monospace" font-size="12" font-weight="500" fill="#8E9CC4" text-anchor="start" letter-spacing="0" class="">96 contributions  //  3 followers</text>
 
   <rect x="700" y="334" width="434" height="56" rx="14" fill="#0D0B1C" fill-opacity="0.85" stroke="#39FF14" stroke-opacity="0.45" stroke-width="1.4" filter="url(#shadow)"/><rect x="714" y="335.5" width="406" height="2" rx="1" fill="#39FF14" fill-opacity="0.8" filter="url(#glow)"/>
   <circle class="pulse" cx="734" cy="362" r="7" fill="#39FF14" filter="url(#glow)"/>
