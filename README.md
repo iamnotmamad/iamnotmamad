@@ -57,7 +57,7 @@ Focus: deep learning, on-device LLMs, Persian-language tooling.
 <a href="https://github.com/iamnotmamad/begard-search-engine"><img src="assets/project-begard.svg" alt="Begard — lightweight Persian search engine" width="47%" /></a>
 
 <a href="https://github.com/iamnotmamad/lfs-fa"><img src="assets/project-lfs-fa.svg" alt="Linux From Scratch Persian translation" width="47%" /></a>
-<a href="https://github.com/iamnotmamad/keepmount"><img src="assets/project-keepmount.svg" alt="KeepMount — stable disk mounts at boot" width="47%" /></a>
+
 
 </div>
 
@@ -95,7 +95,7 @@ Focus: deep learning, on-device LLMs, Persian-language tooling.
 
 <h2 align="center"><img src="assets/heading-now.svg" alt="04 · Right now" /></h2>
 
-<div align="center"><img src="assets/now.svg" alt="Currently working on Simorgh, KeepMount, arman-vpn-client issues and LiteRT-LM" width="100%" /></div>
+<div align="center"><p><strong>Simorgh</strong> — Shipping a Persian-first on-device AI app for Android<br /><strong>Learning</strong> — LiteRT-LM, MCP tools and small local models</p></div>
 
 <br>
 
@@ -126,6 +126,7 @@ Focus: deep learning, on-device LLMs, Persian-language tooling.
 - **Instagram · اینستاگرام:** [@persia.bot.official](https://www.instagram.com/persia.bot.official/)
 - **Twitter/X · توییتر:** [@persiabot](https://x.com/persiabot)
 - **YouTube · یوتیوب:** [@persiabot](https://youtube.com/@persiabot)
+- **Aparat · آپارات:** [persiabot](https://www.aparat.com/persiabot)
 - **Hugging Face:** [@mamadmm](https://huggingface.co/mamadmm)
 - **Simorgh on Cafe Bazaar · سیمرغ در کافه‌بازار:** [org.persia.simorgh.lab](https://cafebazaar.ir/app/org.persia.simorgh.lab)
 - **Simorgh on Myket · سیمرغ در مایکت:** [org.persia.simorgh.lab](https://myket.ir/app/org.persia.simorgh.lab)
