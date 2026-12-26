@@ -5,26 +5,26 @@
   "location": "tehran - iran",
   "joined": "Feb 2025",
   "followers": 3,
-  "repos": 9,
+  "repos": 10,
   "languages": [
     [
+      "HTML",
+      62.6,
+      "#FF2BD6"
+    ],
+    [
       "Rust",
-      32.9,
+      16.7,
       "#8E9CC4"
     ],
     [
       "Kotlin",
-      29.5,
+      15.0,
       "#00F0FF"
     ],
     [
-      "HTML",
-      26.5,
-      "#FF2BD6"
-    ],
-    [
       "Python",
-      4.6,
+      2.3,
       "#39FF14"
     ]
   ],
@@ -39,7 +39,7 @@
   "rank": "C+",
   "stars": "28",
   "commits_year": "87",
-  "contributions": 96,
+  "contributions": 101,
   "current_streak": 1,
   "streak_longest": 2
 }
